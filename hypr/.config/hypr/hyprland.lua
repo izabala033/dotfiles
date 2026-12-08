@@ -166,6 +166,14 @@ require("binds")({
 --- WINDOWS AND WORKSPACES ---
 ------------------------------
 
+-- Keep WoW updating while its workspace is hidden.
+hl.window_rule({
+    name = "wow-background-rendering",
+    match = { class = "(?i)wow.*\\.exe" },
+
+    render_unfocused = true,
+})
+
 hl.window_rule({
     name = "suppress-maximize-events",
     match = { class = ".*" },
@@ -195,8 +203,10 @@ hl.window_rule({
     float = true,
 })
 
+-- Apply game presentation settings only to WoW, not launchers or dialogs.
 hl.window_rule({
-    match = { class = ".*%.exe" },
+    name = "wow-game-presentation",
+    match = { class = "(?i)wow.*\\.exe" },
 
     immediate = true,
     fullscreen = true,
